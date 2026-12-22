@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171411">
+    <meta name="robots" content="noindex">
+    <title>Étude sur les cadeaux</title>
+    <link rel="stylesheet" href="styles.css?v=1">
+  </head>
+  <body>
+    <a class="skip-link" href="#questionnaire">Aller au questionnaire</a>
+
+    <div class="forge-glow forge-glow--one" aria-hidden="true"></div>
+    <div class="forge-glow forge-glow--two" aria-hidden="true"></div>
+
+    <header class="brand brand--neutral">
+      <p class="brand__title">Étude sur les cadeaux</p>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="titre">
+        <p class="eyebrow">Étude marketing · Quelques minutes de votre temps</p>
+        <h1 id="titre">Qu'est-ce qui fait la différence à vos yeux ?</h1>
+        <div class="intro__copy">
+          <p>Dans le cadre de mon brevet fédéral de spécialiste en gestion de PME, je réalise une étude marketing afin de mieux comprendre vos habitudes d'achat, vos attentes et ce qui influence vos choix.</p>
+          <p>Cette démarche me permettra d'identifier ce qui compte réellement pour vous et de mieux comprendre ce qui fait la différence entre deux produits ou deux entreprises.</p>
+          <p class="intro__thanks">Merci sincèrement pour votre temps et votre contribution.</p>
+        </div>
+      </section>
+
+      <section class="survey" id="questionnaire" aria-label="Questionnaire">
+        <iframe id="tally" title="Étude sur les cadeaux"></iframe>
+      </section>
+
+      <p class="privacy">
+        <span aria-hidden="true">✦</span>
+        Vos réponses sont traitées de manière confidentielle.
+      </p>
+    </main>
+
+    <footer><span>Travail de formation</span></footer>
+
+    <script>
+      // Transmet le canal de diffusion (?utm_source=... ou ?canal=...) au champ caché « canal » de Tally.
+      const FORM_ID = "RWLPev";
+      const CANAUX = ["facebook", "instagram", "linkedin", "whatsapp", "test"];
+      const q = new URLSearchParams(location.search);
+      const recu = (q.get("utm_source") || q.get("canal") || "").toLowerCase();
+      const canal = CANAUX.includes(recu) ? recu : "direct";
+      const p = new URLSearchParams({
+        alignLeft: 1, hideTitle: 1, transparentBackground: 1, dynamicHeight: 1, canal
+      });
+      document.getElementById("tally").src = `https://tally.so/embed/${FORM_ID}?${p}`;
+    </script>
+    <script src="https://tally.so/widgets/embed.js" async></script>
+  </body>
+</html>
