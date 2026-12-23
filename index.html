@@ -44,7 +44,7 @@
     <script>
       // Transmet le canal de diffusion (?utm_source=... ou ?canal=...) au champ caché « canal » de Tally.
       const FORM_ID = "RWLPev";
-      const CANAUX = ["facebook", "instagram", "linkedin", "whatsapp", "test"];
+      const CANAUX = ["facebook", "instagram", "linkedin", "whatsapp", "email_b2b", "test"];
       const q = new URLSearchParams(location.search);
       const recu = (q.get("utm_source") || q.get("canal") || "").toLowerCase();
       const canal = CANAUX.includes(recu) ? recu : "direct";
